@@ -1,0 +1,11 @@
+q=5   ranks [1, 2, 3, 4, 5, 5]   decoder and Gram checks at L=6,7,11
+q=7   golden and signs N=[420, 630]  m=4  nullities=[0, 0, 3]  det=108
+q=11  sines and signs N=[2310, 6930]  m=24  nullities=[0, 0, 23]  det=24*3^23
+q=13  sines and signs N=[30030, 90090]  m=240  nullities=[0, 0, 239]  det=240*3^239
+q=5   N=180  radius 4, integer and chirp weights, 54 images each
+q=5   N=90  radii (14,0), 226 zero moments
+q=5   N=270  radii (14,1), 1138 zero moments
+q=5   N=450  radii (14,2), 2050 zero moments
+GKP controls   N=18,54  radii 1,4
+Negative controls   positive words, sign flips and short flat codes rejected
+All finite checks passed.

@@ -1,0 +1,7 @@
+name = "quantum_sieve_verification"
+version = "1.0.0"
+srcDir = "lean"
+defaultTargets = ["LatticeFiltration"]
+
+[[lean_lib]]
+name = "LatticeFiltration"
