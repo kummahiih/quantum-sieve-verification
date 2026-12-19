@@ -1,5 +1,7 @@
 {
   "checks": [
-    {"run": "verify.py", "timeout_seconds": 90}
+    {"run": "verify.py", "timeout_seconds": 90},
+    {"run": "run_unit_checks.py", "timeout_seconds": 90},
+    {"run": "check_optional.py", "timeout_seconds": 90}
   ]
 }

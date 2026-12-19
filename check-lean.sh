@@ -11,3 +11,4 @@ while IFS= read -r path; do
 done < <(find lean -name '*.lean' -type f | LC_ALL=C sort)
 (( ${#modules[@]} > 0 ))
 lake env leanchecker -v "${modules[@]}"
+lake env lean -DwarningAsError=true audit.lean

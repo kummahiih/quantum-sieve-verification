@@ -1,0 +1,14 @@
+A=7,8,9: if both words have gaps below 60, V gaps must alternate 40 and 50.
+A=7, B=1, L=5: 4725 candidate pairs, 15 V supports, zero orthogonal candidates.
+A=8, B=1, L=5: 465 candidate pairs, 15 V supports, zero orthogonal candidates.
+A=9, B=1, L=5: 465 candidate pairs, 15 V supports, zero orthogonal candidates.
+B=0: minima 1, 2, 2. Constructions passed.
+B=1: minima 3, 5, 6. Constructions passed.
+B=2: minima 5, 8, 10. Constructions passed.
+B=3: minima 7, 11, 14. Constructions passed.
+B=4: minima 9, 14, 18. Constructions passed.
+B=5: minima 11, 17, 22. Constructions passed.
+B=6: minima 13, 20, 26. Constructions passed.
+Both irregular placements give nonzero overlaps at B=1..4.
+Full column rank certified for both middle-range phase blocks at B=0..6.
+Passed 1274 alternating-packing tests. General bounds are proved in the paper.
