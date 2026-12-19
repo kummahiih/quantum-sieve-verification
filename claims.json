@@ -1,0 +1,187 @@
+{
+  "title": "Quantum Error Correction on Least-Prime-Factor Supports",
+  "edition": 3,
+  "claims": [
+    {
+      "claim_key": "period-ranges",
+      "statement": "With q = 5, full occupancy, B ≥ 0 and w = 2B + 1, exact correction requires a minimum of 2w periods at A = 1–4 and 3w at A = 5–14.",
+      "passage": "\\lead{Theorem 1 (two exact ranges).}\nTake $q=5$ and any $B\\ge0$. Put $w=2B+1$. The least $L$ for which the errors are correctable under \\eqref{eq:supp} is\n\\begin{equation}\n L_{\\min}(A,B)=\n \\begin{cases}\n  2w & 1\\le A\\le4,\\\\\n  3w & 5\\le A\\le14 .\n \\end{cases}\n \\label{eq:ranges}\n\\end{equation}\nBoth minima hold even if one requires constant magnitude within each word. The first also admits words rational up to scale. The lower bounds allow arbitrary complex amplitudes with no assumed factorization over blocks.",
+      "prerequisites": [],
+      "assumptions": [
+        "Both normalized words occupy their entire prescribed sets. Correctability concerns every joint error in the original Weyl rectangle."
+      ],
+      "supporting_references": [
+        "kl",
+        "chu"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "equality-cases",
+      "statement": "For full occupancy at q = 5, B ≥ 0 and L = 3(2B + 1), all solutions at A = 10–14 have the form in Theorem 2 up to common modulation and normalization. No solution exists at this length for A ≥ 15.",
+      "passage": "\\lead{Theorem 2 (classification at $L=3w$).}\nLet $q=5$, $w=2B+1$, $L=3w$ and $10\\le A\\le14$. Up to applying the same $Z^k$ to both words and normalizing, all solutions have the form\n\\begin{equation}\n U_{3+6j}(t)=a_j,\\qquad V_5(t)=b\\,\\zeta_L^{ft},\\qquad\n V_{25}(t)=c\\,\\zeta_L^{gt},\\qquad \\{f,g\\}=\\{w,2w\\},\n \\label{eq:class}\n\\end{equation}\nwhere $b,c$ and all $a_j$ are nonzero and $\\sum_j a_j\\overline{a_{j+k}}=0$ for every nonzero $k\\bmod5$. At this period count there is no solution for $A\\ge15$.",
+      "prerequisites": [
+        "period-ranges"
+      ],
+      "assumptions": [
+        "Both normalized words occupy their entire prescribed sets. Correctability concerns every joint error in the original Weyl rectangle."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "crossing-lattice",
+      "statement": "For a prime q ≥ 7, the integer equations (8) for the h = 2 crossings at unit radii have only the zero solution at L = 1, 2. At L = 3 their solutions are the three repetitions of any integer row summing to zero.",
+      "passage": "\\lead{Theorem 4.}\n$K_1=K_2=\\{0\\}$ and $K_3=\\{(v,v,v):v\\in\\Z^m,\\ \\sum_j v_j=0\\}$.",
+      "prerequisites": [],
+      "assumptions": [
+        "Only one crossing direction is tested. The array entries are integers."
+      ],
+      "supporting_references": [
+        "conrad"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "unit-errors",
+      "statement": "At A = B = 1 with full occupancy and arbitrary complex amplitudes, the minimum is six periods for q = 5, two for q = 7 and one for prime q ≥ 11. For q ≥ 7 either flat magnitudes or rational amplitude ratios separately require three periods.",
+      "passage": "\\lead{Theorem 3 (minimum number of sieve periods).}\nUnder \\eqref{eq:supp} the minima are as follows. Each of the last two columns imposes its own condition on both words.\n\\begin{center}\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\nSecond prime & Sites per period & Unrestricted & Flat & Rational up to scale\\\\\n\\midrule\n$5$ & 30 & 6 & 6 & 6\\\\\n$7$ & 210 & 2 & 3 & 3\\\\\n$q\\ge11$ & $\\prod_{p\\le q}p$ & 1 & 3 & 3\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe unrestricted examples for $5,7,11$ use 180, 420 and 2,310 levels respectively. The number of periods falls as the first examples grow in dimension.",
+      "prerequisites": [
+        "period-ranges",
+        "crossing-lattice"
+      ],
+      "assumptions": [
+        "Both normalized words occupy their entire prescribed sets. Correctability concerns every joint error in the original Weyl rectangle."
+      ],
+      "supporting_references": [
+        "kl",
+        "toth"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "alternating-selection",
+      "statement": "For two disjoint periodic masks with at most one ordered residue pair per tested displacement, B ≥ 0 and L < 2w with w = 2B + 1, there is a correctable optional-support pair exactly when 2w alternating sites have every cyclic gap greater than 2A. Such a selection suffices at any L.",
+      "passage": "\\lead{Theorem 5 (existence criterion).}\nSuppose every $|h|\\le2A$ has at most one pair $(r,s)\\in P\\times Q$ with $s-r\\equiv h\\bmod M$. If $L<2w$, a correctable pair exists precisely when one can select $2w$ sites alternating between $P$ and $Q$ around the circle, every successive gap greater than $2A$, including the closing gap. The selection suffices at any $L$. Other solutions may use additional sites.",
+      "prerequisites": [],
+      "assumptions": [
+        "Integer Weyl radii A, B ≥ 0. The closing gap counts. Vacancies are allowed. Each mask repeats with period M."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "optional-periods",
+      "statement": "For q = 5 with vacancies allowed and w = 2B + 1, B ≥ 0, the least period count for exact correction is w at A = 1–6, 3B + 2 at A = 7–9 and 2w at A = 10–14.",
+      "passage": "\\lead{Theorem 6 (optional occupancy).}\nFor arbitrary complex amplitudes with $\\supp U\\subseteq A_3$ and $\\supp V\\subseteq A_5$, the minimum number of periods is\n\\begin{equation}\n L_{\\min}^{\\rm opt}(A,B)=\n \\begin{cases}\n w & 1\\le A\\le6,\\\\\n 3B+2 & 7\\le A\\le9,\\\\\n 2w & 10\\le A\\le14.\n \\end{cases}\n \\label{eq:optional}\n\\end{equation}",
+      "prerequisites": [
+        "alternating-selection"
+      ],
+      "assumptions": [
+        "The normalized words may leave sites empty within their respective classes 3 and 5. The position and phase radii are integers. All comparisons in equation (2) are required."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "orthogonal-price",
+      "statement": "For q = 5 with vacancies allowed, B ≥ 0 and 1 ≤ A ≤ 14, requiring orthogonal images of all the original Weyl errors costs B extra periods at A = 7–9 and zero extra elsewhere. Every correctable pair in the stated range has full error Gram rank.",
+      "passage": "\\lead{Theorem 7 (the price of distinguishability).}\nFor $q=5$ with optional occupancy, the least period count under this extra requirement is $w$ for $1\\le A\\le6$ and $2w$ for $7\\le A\\le14$. The penalty compared with Theorem 6 is exactly $B$ periods for $7\\le A\\le9$ and zero elsewhere. Throughout $1\\le A\\le14$ every correctable pair has a full-rank error Gram matrix.",
+      "prerequisites": [
+        "optional-periods"
+      ],
+      "assumptions": [
+        "The normalized words may leave sites empty within their respective classes 3 and 5. The position and phase radii are integers. All comparisons in equation (2) are required."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "overlap-classification",
+      "statement": "For q = 5 with vacancies and B ≥ 1 at minimum length, overlap between distinct original error images is optional at A = 1–4 and 10–12, impossible at 5–6 and 13–14, and compulsory at 7–9. At B = 0 all images are orthogonal throughout 1 ≤ A ≤ 14.",
+      "passage": "\\lead{Theorem 8 (three possibilities at the minimum).}\nTake $q=5$ with optional occupancy and $B\\ge1$. At the least correctable $L$, the images of the code under the original Weyl errors satisfy the following classification.\n\\begin{center}\\small\n\\begin{tabular}{@{}ll@{}}\n\\toprule\nPosition radius $A$ & Possibilities at the minimum\\\\\n\\midrule\n$1$--$4$ and $10$--$12$ & Both orthogonal and nonorthogonal examples exist.\\\\\n$5$--$6$ and $13$--$14$ & Every solution has mutually orthogonal images.\\\\\n$7$--$9$ & Every solution has some nonorthogonal images.\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nFor $B=0$ all images are mutually orthogonal throughout $1\\le A\\le14$.",
+      "prerequisites": [
+        "alternating-selection",
+        "optional-periods",
+        "orthogonal-price"
+      ],
+      "assumptions": [
+        "The normalized words may leave sites empty within their respective classes 3 and 5. The position and phase radii are integers. All comparisons in equation (2) are required."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": null,
+      "evidence": "Written theorem. See CLAIM_MAP.md for component checks."
+    },
+    {
+      "claim_key": "compulsory-phase-overlap",
+      "statement": "On N = 30L cyclic sites, take q = 5, positive integer L, integer radii 7 ≤ A ≤ 9 and B ≥ 1. Let normalized U and V use subsets of the least-prime-factor classes 3 and 5, respectively. Assume the full Knill–Laflamme comparisons for all Weyl errors X^a Z^b with |a| ≤ A and |b| ≤ B. If L < 4B + 2, some integer d with 0 < |d| ≤ 2B satisfies C_UU(0,d) = C_VV(0,d) ≠ 0.",
+      "passage": "\\lead{Compulsory phase overlap.}\nTake $q=5$, $7\\le A\\le9$, $B\\ge1$ and $L\\ge1$. Let normalized words on $30L$ sites use subsets of $A_3,A_5$ respectively and satisfy the Knill--Laflamme comparisons for all $|h|\\le2A$, $|d|\\le2B$. If $L<4B+2$, then $C_{UU}(0,d)=C_{VV}(0,d)\\ne0$ for some $0<|d|\\le2B$.",
+      "prerequisites": [],
+      "assumptions": [
+        "The normalized words may leave sites empty within their respective classes 3 and 5. The position and phase radii are integers. All comparisons in equation (2) are required.",
+        "q = 5, N = 30L with L ≥ 1, 7 ≤ A ≤ 9 and B ≥ 1. For |h| ≤ 2A and |d| ≤ 2B, C_UV = C_VU = 0 and C_UU = C_VV.",
+        "Lean assumes the scalar field, nonnegative ray, conjugation, Circle, Endpoint and Tests data. Section 14 and LEAN_SCOPE.md give the application to complex numbers.",
+        "L < 4B + 2."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": "SupportScope.compulsory_phase_overlap",
+      "evidence": "Conditional Lean result with written complex specialization",
+      "underlying_declaration": "SupportPrice.raw_compulsory_overlap",
+      "previous_edition_claim_id": 6830
+    },
+    {
+      "claim_key": "orthogonal-lower-bound",
+      "statement": "On N = 30L cyclic sites, take q = 5, positive integer L, integer radii 7 ≤ A ≤ 9 and B ≥ 1. Let normalized U and V use subsets of the least-prime-factor classes 3 and 5, respectively. Assume the full Knill–Laflamme comparisons for all Weyl errors X^a Z^b with |a| ≤ A and |b| ≤ B. If C_VV(0,d) = 0 for every integer d with 0 < |d| ≤ 2B, then L ≥ 4B + 2.",
+      "passage": "\\lead{Orthogonal lower bound.}\nTake $q=5$, $7\\le A\\le9$, $B\\ge1$ and $L\\ge1$. Let normalized words on $30L$ sites use subsets of $A_3,A_5$ respectively and satisfy the Knill--Laflamme comparisons for all $|h|\\le2A$, $|d|\\le2B$. If $C_{VV}(0,d)=0$ for every $0<|d|\\le2B$, then $L\\ge4B+2$.",
+      "prerequisites": [
+        "compulsory-phase-overlap"
+      ],
+      "assumptions": [
+        "The normalized words may leave sites empty within their respective classes 3 and 5. The position and phase radii are integers. All comparisons in equation (2) are required.",
+        "q = 5, N = 30L with L ≥ 1, 7 ≤ A ≤ 9 and B ≥ 1. For |h| ≤ 2A and |d| ≤ 2B, C_UV = C_VU = 0 and C_UU = C_VV.",
+        "Lean assumes the scalar field, nonnegative ray, conjugation, Circle, Endpoint and Tests data. Section 14 and LEAN_SCOPE.md give the application to complex numbers.",
+        "The tested nonconstant phase moments of V vanish."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": "SupportScope.orthogonal_lower_bound",
+      "evidence": "Conditional Lean result with written complex specialization",
+      "underlying_declaration": "SupportPrice.raw_orthogonal_bound",
+      "previous_edition_claim_id": 6831
+    },
+    {
+      "claim_key": "three-period-example",
+      "statement": "At q = 5, A = B = 1, L = 3 with vacancies, set U and V to 1/√3 on {21,51,81} and {5,35,65}, respectively, and zero elsewhere. These words satisfy all comparisons and give mutually orthogonal images of the original errors.",
+      "passage": "\\lead{For $1\\le A\\le6$.}Take $L=w$ and use $V$ at $30t+5$ and $U$ at $30t+21$, for $0\\le t<L$. The gaps are 16 and 14. With amplitudes $1/\\sqrt L$, all nonzero tested shifts give disjoint sites and the phase sums vanish by the geometric series. In particular at $A=B=1,L=3$ the supports $\\{21,51,81\\}$ and $\\{5,35,65\\}$ give orthogonal images. This illustrates why the larger lower bound in Section 11 needs a condition on $A$.",
+      "prerequisites": [],
+      "assumptions": [
+        "A circle on 90 sites, the specified masks and a common amplitude c with 3c times its conjugate equal to 1."
+      ],
+      "supporting_references": [
+        "kl"
+      ],
+      "lean_declaration": "SupportScope.three_period_example",
+      "evidence": "Conditional Lean result with written complex specialization"
+    }
+  ]
+}

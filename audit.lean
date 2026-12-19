@@ -241,3 +241,6 @@ import LatticeFiltration
 #print axioms SupportRigidity.alternating_products
 #print axioms SupportRigidity.equal_steps
 #print axioms SupportRigidity.separated_layout
+#print axioms SupportScope.compulsory_phase_overlap
+#print axioms SupportScope.orthogonal_lower_bound
+#print axioms SupportScope.three_period_example

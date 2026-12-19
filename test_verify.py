@@ -70,6 +70,20 @@ class ExactChecks(unittest.TestCase):
                          for e, c in u[x] for f, d in w[x]]
                 self.assertEqual(trace_square(n, terms), 0)
 
+    def test_first_uniform_obstruction(self):
+        n, (u, w) = v.sample(5, 6, "frequency")
+        self.assertEqual(v.failures(n, (u, w), 2, 1), set())
+        self.assertEqual(v.failures(n, (u, w), 3, 1),
+                         {(0, 0, 6, 0), (0, 0, -6, 0)})
+        self.assertEqual(v.overlap(n, u, u, 6, 0), {0: len(u)})
+        self.assertEqual(v.overlap(n, w, w, 6, 0), {})
+
+    def test_radial_hypothesis(self):
+        u, w = (v.constant(range(r, 90, 30)) for r in (21, 5))
+        for a in range(1, 7):
+            self.assertEqual(v.failures(90, (u, w), a, 1), set())
+        self.assertIn((0, 1, 14, 0), v.failures(90, (u, w), 7, 1))
+
     def test_bad_sites(self):
         n, words = v.sample(5, 6, "frequency")
         words[0][3] = ((0, 1), (n//2, 1))

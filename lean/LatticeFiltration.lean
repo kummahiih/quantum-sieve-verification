@@ -11,3 +11,4 @@ import LatticeFiltration.SupportObstruction
 import LatticeFiltration.SupportPrice
 import LatticeFiltration.SupportRigidity
 import LatticeFiltration.SupportGram
+import LatticeFiltration.SupportScope

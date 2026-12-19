@@ -240,3 +240,6 @@ SupportRigidity.offset_moments	lean/LatticeFiltration/SupportRigidity.lean
 SupportRigidity.alternating_products	lean/LatticeFiltration/SupportRigidity.lean
 SupportRigidity.equal_steps	lean/LatticeFiltration/SupportRigidity.lean
 SupportRigidity.separated_layout	lean/LatticeFiltration/SupportRigidity.lean
+SupportScope.compulsory_phase_overlap	lean/LatticeFiltration/SupportScope.lean
+SupportScope.orthogonal_lower_bound	lean/LatticeFiltration/SupportScope.lean
+SupportScope.three_period_example	lean/LatticeFiltration/SupportScope.lean
