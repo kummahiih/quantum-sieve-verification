@@ -1,6 +1,10 @@
 # Quantum Error Correction on Least-Prime-Factor Supports
 
-Pauli Rikula · Verification companion · 19 December 2026
+Pauli Rikula · 19 December 2026
+
+**Version 3** · [certXiv:2612.00131v3](https://certxiv.org/abs/certxiv:2612.00131v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.25516976) · [Verification project at `1baefa89b7`](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911)
+
+The files and replay instructions below cover [version 1](https://doi.org/10.5281/zenodo.25420109), which assumes full occupancy. For the results with vacancies, use the [v3 claim map](https://github.com/kummahiih/quantum-sieve-verification/blob/1baefa89b7eceb79ac48fecfc4ed6476cc73d911/CLAIM_MAP.md) and the verification project linked above.
 
 [Paper](paper/quantum-sieve.pdf) · [LaTeX](paper/quantum-sieve.tex) · [BibTeX](paper/references.bib) · [Chapter CXC](https://github.com/kummahiih/python-lattice-filtration-equations/blob/da67d071801196b5401a5ee95983370b460fcaac/doc/sieve-radius.md)
 
