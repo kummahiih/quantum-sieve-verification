@@ -2,9 +2,11 @@
 
 Pauli Rikula • [Published v3](https://certxiv.org/abs/certxiv:2612.00131v3) • [Paper](paper/quantum-sieve.pdf) • [TeX](paper/quantum-sieve.tex) • [Public record audit](audit/REGISTRY.md)
 
+[Coverage and remaining scope](audit/COVERAGE.md) • [Claim targets](audit/claims.json) • [Signatures, locations and axioms](audit/DECLARATIONS.tsv)
+
 This branch extends [the published proofs](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) with a Lean 4.34.0 and Mathlib verification of the numbered results. It has **no new certXiv grade or hosted replay**. The historical article, claim inventory and replay are recorded separately.
 
-For example, [`QS.levels_150_180`](lean/Upgrade/Minima.lean) proves both exact minima for every position radius from 7 to 9 at phase radius 1. On the specified optional masks, recovery needs 150 levels. Mutually orthogonal images of all the original Weyl errors need 180. The proof quantifies over complex words, including nonuniform amplitudes. The independent enumeration in [certificate.py](certificate.py) supplies no input to Lean.
+For example, [`QS.levels_150_180`](lean/Upgrade/Minima.lean) proves both exact minima for every position radius from 7 to 9 at phase radius 1. On the specified optional masks, recovery needs 150 levels. Mutually orthogonal images of all the original Weyl errors need 180. The proof quantifies over complex words, including nonuniform amplitudes. The independent [Lean enumeration](lean/Upgrade/Counts.lean) and [signed minors](lean/Upgrade/Certificate.lean) check the certificate separately. The original [Python enumeration](certificate.py) supplies no input to Lean.
 
 ## Read the formal statements
 
@@ -14,11 +16,11 @@ For example, [`QS.levels_150_180`](lean/Upgrade/Minima.lean) proves both exact m
 | Full equality classification and obstruction | [QS.Paper.equality_cases](lean/Upgrade/Statements.lean) |
 | Unit errors for all primes and the square root obstruction | [QS.Primes.unit_errors and QS.Primes.seven_obstruction](lean/Upgrade/UnitErrors.lean) |
 | Integer crossing lattice | [QS.Paper.crossing_lattice](lean/Upgrade/Statements.lean) |
-| Alternating selections for arbitrary masks | [QS.General.criterion and QS.General.sufficient](lean/Upgrade/General.lean) |
+| Alternating selections for arbitrary masks | [QS.Paper.alternating_selection](lean/Upgrade/Statements.lean) |
 | Optional minima, cost of orthogonality and Gram rank | [QS.optional_periods and QS.orthogonal_price](lean/Upgrade/Minima.lean) |
 | Overlap at the minimum and the quantitative bound | [QS.overlap_classification](lean/Upgrade/Classification.lean) and [QS.Quantitative.quantitative_overlap](lean/Upgrade/Quantitative.lean) |
 
-[Recovery](lean/Upgrade/Weyl.lean) means a linear isometry on the corrupted span that returns the logical bit coherently and sends the error label to a syndrome independent of that bit. [The extension](lean/Upgrade/Decoder.lean) proves the equivalent whole-register formulation and handles arbitrary finite reference systems. Orthogonality of the original labels is a separate predicate. The proof uses complex Hilbert spaces and does not implement a density-matrix library or quantum circuits.
+[Recovery](lean/Upgrade/Weyl.lean) means a linear isometry on the corrupted span that returns the logical bit coherently and sends the error label to a syndrome independent of that bit. [The extension](lean/Upgrade/Decoder.lean) proves the equivalent whole-register formulation and handles arbitrary finite reference systems. Orthogonality of the original labels is a separate predicate. [QS.General.channel_identity](lean/Upgrade/CyclicChannel.lean) and [QS.code_channel](lean/Upgrade/Physical.lean) prove that a fixed decoder recovers every joint logical/reference matrix for trace-preserving Kraus families in the prescribed span. [The converse](lean/Upgrade/Necessity.lean) derives the comparisons from any common trace-preserving decoder correcting each error on the four logical matrix units.
 
 ## Reproduce the checks
 
@@ -29,7 +31,7 @@ lake exe cache get
 bash check-upgrade.sh
 ```
 
-[The script](check-upgrade.sh) checks the v3 evidence, the four Python programs and the expected transcripts, builds the default target, runs both axiom audits and replays every local proof module in the Lean kernel. It compares the source list with the imported and replayed modules. For only the proof checks, use the following commands.
+[The script](check-upgrade.sh) checks the v3 evidence, the four Python programs and the expected transcripts, builds the default target, runs both axiom audits and replays every local proof module in the Lean kernel. It compares the source list with the imported and replayed modules and checks the tracked type index and passage links against Lean and the manuscript. For only the proof checks, use the following commands.
 
 ```sh
 lake build
@@ -38,6 +40,13 @@ LEAN_NUM_THREADS=1 lake env leanchecker -v LatticeFiltration Upgrade
 ```
 
 [AuditUpgrade.lean](AuditUpgrade.lean) checks every local theorem constant, including private and generated ones. It rejects local axioms and transitive dependencies beyond `propext`, `Classical.choice` and `Quot.sound`. Kernel replay above covers the two local libraries with the pinned Lean and Mathlib imports.
+
+To regenerate the two local indexes after changing the proofs, first run `lake build`. These commands leave the published inventory untouched.
+
+```sh
+lake env lean -DwarningAsError=true audit/Inventory.lean > /tmp/quantum-sieve-types.tsv
+python3 -I -S -B audit/index.py /tmp/quantum-sieve-types.tsv --write
+```
 
 ## Published evidence
 

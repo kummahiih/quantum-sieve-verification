@@ -14,8 +14,10 @@ diff -u certificate-150.txt "$work/table"
 lake build
 lake env lean -DwarningAsError=true audit.lean > "$work/published-axioms"
 lake env lean -DwarningAsError=true AuditUpgrade.lean | tee "$work/audit"
+lake env lean -DwarningAsError=true audit/Inventory.lean > "$work/inventory"
+python3 -I -S -B audit/index.py "$work/inventory"
 # One thread keeps memory bounded when many modules import Mathlib.
-LEAN_NUM_THREADS=1 lake env leanchecker -v LatticeFiltration Upgrade | tee "$work/replay"
+LEAN_NUM_THREADS=1 lake env leanchecker -v LatticeFiltration Upgrade 2>&1 | tee "$work/replay"
 find lean -name '*.lean' -type f | sed -e 's@^lean/@@' -e 's@\.lean$@@' -e 's@/@.@g' | LC_ALL=C sort > "$work/expected"
 awk -F '\t' 'NF==2 {print $1}' "$work/audit" | LC_ALL=C sort > "$work/imported"
 awk '$1=="replaying" {print $2}' "$work/replay" | LC_ALL=C sort > "$work/replayed"

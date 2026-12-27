@@ -1,3 +1,4 @@
+import Upgrade.CosetCard
 import LatticeFiltration.SieveRadius
 import Upgrade.UnitErrors
 import Upgrade.Classification
@@ -60,13 +61,17 @@ theorem crossing_lattice {q : ℕ} (hq : 7 ≤ q) (a : ℕ) (c : ℕ → ℕ →
     (K T a 1 c ↔ Lattice.Zero T a 1 c) ∧ (K T a 2 c ↔ Lattice.Zero T a 2 c) ∧
     (K T a 3 c ↔ ∃ v : ℕ → ℤ, (∑ j ∈ J T a, v j) = 0 ∧
       ∀ t ∈ range 3, ∀ j ∈ J T a, c t j = v j) := by
-  have sf := preceding_squarefree q
-  obtain ⟨T,eq⟩ := dvd_trans (by decide : 6 ∣ 30) (thirty_dvd hq)
-  rw [eq] at sf ⊢
-  rw [Nat.mul_div_cancel_left _ (by decide : 0 < 6)]
-  have s := (squarefree_mul_iff.mp sf).2.2
-  exact Lattice.crossing_lattice a (Nat.pos_of_ne_zero s.ne_zero)
-    s (Nat.coprime_of_squarefree_mul sf).symm c
+  exact (primorial_kernel hq a c).2
+
+/-- Theorem 5. All lengths are allowed in the construction. Uniqueness
+per tested displacement and shortness enter only in the converse. -/
+theorem alternating_selection {P Q : ℤ → Prop} {M : ℕ} (hm : 0 < M) (hl : 0 < L)
+    (hp : Invariant P M) (hq : Invariant Q M) (disjoint : ∀ i, P i → ¬Q i) :
+    (Packing P Q A B (M*L) → ∃ U V, General.Correct P Q A B (M*L) U V) ∧
+    (UniquePairs P Q A M → L < 2*(2*B+1) →
+      ((∃ U V, General.Correct P Q A B (M*L) U V) ↔ Packing P Q A B (M*L))) :=
+  ⟨General.sufficient (Nat.mul_pos hm hl) (hp.mul L) (hq.mul L) disjoint,
+    General.criterion hm hl hp hq disjoint⟩
 
 end QS.Paper
 end
