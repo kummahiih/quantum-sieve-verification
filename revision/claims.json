@@ -1,0 +1,195 @@
+{
+  "title": "Quantum Error Correction on Least-Prime-Factor Supports",
+  "status": "Verification draft. No hosted status asserted.",
+  "manuscript_sha256": "a62670e58ee44470e0a86076affaa5179f3a6cf9dbf4583ed2379972c8749c48",
+  "proof_commit": "723a530f8e72829809d457c7481656d7cbb1c451",
+  "claims": [
+    {
+      "claim_key": "period-ranges",
+      "statement": "With q = 5, full occupancy, B ≥ 0 and w = 2B + 1, exact correction requires a minimum of 2w periods at A = 1–4 and 3w at A = 5–14.",
+      "passage": "\\lead{Theorem 1 (two exact ranges).}\nTake $q=5$ and any $B\\ge0$. Put $w=2B+1$. The least $L$ for which the errors are correctable under \\eqref{eq:supp} is\n\\begin{equation}\n L_{\\min}(A,B)=\n \\begin{cases}\n  2w & 1\\le A\\le4,\\\\\n  3w & 5\\le A\\le14 .\n \\end{cases}\n \\label{eq:ranges}\n\\end{equation}\nBoth minima hold even if one requires constant magnitude within each word. The first also admits words rational up to scale. The lower bounds allow arbitrary complex amplitudes with no assumed factorization over blocks.",
+      "lean_declaration": "QS.Paper.period_ranges",
+      "source": "lean/Upgrade/Statements.lean",
+      "line": 16,
+      "v3_registry_id": 6847,
+      "start_byte": 9386,
+      "end_byte": 9897
+    },
+    {
+      "claim_key": "equality-cases",
+      "statement": "For full occupancy at q = 5, B ≥ 0 and L = 3(2B + 1), all solutions at A = 10–14 have the form in Theorem 2 up to common modulation and normalization. No solution exists at this length for A ≥ 15.",
+      "passage": "\\lead{Theorem 2 (classification at $L=3w$).}\nLet $q=5$, $w=2B+1$, $L=3w$ and $10\\le A\\le14$. Up to applying the same $Z^k$ to both words and normalizing, all solutions have the form\n\\begin{equation}\n U_{3+6j}(t)=a_j,\\qquad V_5(t)=b\\,\\zeta_L^{ft},\\qquad\n V_{25}(t)=c\\,\\zeta_L^{gt},\\qquad \\{f,g\\}=\\{w,2w\\},\n \\label{eq:class}\n\\end{equation}\nwhere $b,c$ and all $a_j$ are nonzero and $\\sum_j a_j\\overline{a_{j+k}}=0$ for every nonzero $k\\bmod5$. At this period count there is no solution for $A\\ge15$.",
+      "lean_declaration": "QS.Paper.equality_cases",
+      "source": "lean/Upgrade/Statements.lean",
+      "line": 38,
+      "v3_registry_id": 6848,
+      "start_byte": 15284,
+      "end_byte": 15781
+    },
+    {
+      "claim_key": "crossing-lattice",
+      "statement": "For a prime q ≥ 7, the integer equations (8) for the h = 2 crossings at unit radii have only the zero solution at L = 1, 2. At L = 3 their solutions are the three repetitions of any integer row summing to zero.",
+      "passage": "\\lead{Theorem 4.}\n$K_1=K_2=\\{0\\}$ and $K_3=\\{(v,v,v):v\\in\\Z^m,\\ \\sum_j v_j=0\\}$.",
+      "lean_declaration": "QS.Paper.crossing_lattice",
+      "source": "lean/Upgrade/Statements.lean",
+      "line": 59,
+      "v3_registry_id": 6849,
+      "start_byte": 25698,
+      "end_byte": 25778
+    },
+    {
+      "claim_key": "unit-errors",
+      "statement": "At A = B = 1 with full occupancy and arbitrary complex amplitudes, the minimum is six periods for q = 5, two for q = 7 and one for prime q ≥ 11. For q ≥ 7 either flat magnitudes or rational amplitude ratios separately require three periods.",
+      "passage": "\\lead{Theorem 3 (minimum number of sieve periods).}\nUnder \\eqref{eq:supp} the minima are as follows. Each of the last two columns imposes its own condition on both words.\n\\begin{center}\n\\begin{tabular}{@{}lrrrr@{}}\n\\toprule\nSecond prime & Sites per period & Unrestricted & Flat & Rational up to scale\\\\\n\\midrule\n$5$ & 30 & 6 & 6 & 6\\\\\n$7$ & 210 & 2 & 3 & 3\\\\\n$q\\ge11$ & $\\prod_{p\\le q}p$ & 1 & 3 & 3\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nThe unrestricted examples for $5,7,11$ use 180, 420 and 2,310 levels respectively. The number of periods falls as the first examples grow in dimension.",
+      "lean_declaration": "QS.Primes.unit_errors",
+      "source": "lean/Upgrade/UnitErrors.lean",
+      "line": 77,
+      "v3_registry_id": 6850,
+      "start_byte": 18884,
+      "end_byte": 19476
+    },
+    {
+      "claim_key": "alternating-selection",
+      "statement": "For two disjoint periodic masks with at most one ordered residue pair per tested displacement, B ≥ 0 and L < 2w with w = 2B + 1, there is a correctable optional-support pair exactly when 2w alternating sites have every cyclic gap greater than 2A. Such a selection suffices at any L.",
+      "passage": "\\lead{Theorem 5 (existence criterion).}\nSuppose every $|h|\\le2A$ has at most one pair $(r,s)\\in P\\times Q$ with $s-r\\equiv h\\bmod M$. If $L<2w$, a correctable pair exists precisely when one can select $2w$ sites alternating between $P$ and $Q$ around the circle, every successive gap greater than $2A$, including the closing gap. The selection suffices at any $L$. Other solutions may use additional sites.",
+      "lean_declaration": "QS.Paper.alternating_selection",
+      "source": "lean/Upgrade/Statements.lean",
+      "line": 68,
+      "v3_registry_id": 6851,
+      "start_byte": 28306,
+      "end_byte": 28712
+    },
+    {
+      "claim_key": "optional-periods",
+      "statement": "For q = 5 with vacancies allowed and w = 2B + 1, B ≥ 0, the least period count for exact correction is w at A = 1–6, 3B + 2 at A = 7–9 and 2w at A = 10–14.",
+      "passage": "\\lead{Theorem 6 (optional occupancy).}\nFor arbitrary complex amplitudes with $\\supp U\\subseteq A_3$ and $\\supp V\\subseteq A_5$, the minimum number of periods is\n\\begin{equation}\n L_{\\min}^{\\rm opt}(A,B)=\n \\begin{cases}\n w & 1\\le A\\le6,\\\\\n 3B+2 & 7\\le A\\le9,\\\\\n 2w & 10\\le A\\le14.\n \\end{cases}\n \\label{eq:optional}\n\\end{equation}",
+      "lean_declaration": "QS.optional_periods",
+      "source": "lean/Upgrade/Minima.lean",
+      "line": 72,
+      "v3_registry_id": 6852,
+      "start_byte": 31136,
+      "end_byte": 31464
+    },
+    {
+      "claim_key": "orthogonal-price",
+      "statement": "For q = 5 with vacancies allowed, B ≥ 0 and 1 ≤ A ≤ 14, requiring orthogonal images of all the original Weyl errors costs B extra periods at A = 7–9 and zero extra elsewhere. Every correctable pair in the stated range has full error Gram rank.",
+      "passage": "\\lead{Theorem 7 (the price of distinguishability).}\nFor $q=5$ with optional occupancy, the least period count under this extra requirement is $w$ for $1\\le A\\le6$ and $2w$ for $7\\le A\\le14$. The penalty compared with Theorem 6 is exactly $B$ periods for $7\\le A\\le9$ and zero elsewhere. Throughout $1\\le A\\le14$ every correctable pair has a full-rank error Gram matrix.",
+      "lean_declaration": "QS.orthogonal_price",
+      "source": "lean/Upgrade/Minima.lean",
+      "line": 100,
+      "v3_registry_id": 6853,
+      "start_byte": 34417,
+      "end_byte": 34786
+    },
+    {
+      "claim_key": "overlap-classification",
+      "statement": "For q = 5 with vacancies and B ≥ 1 at minimum length, overlap between distinct original error images is optional at A = 1–4 and 10–12, impossible at 5–6 and 13–14, and compulsory at 7–9. At B = 0 all images are orthogonal throughout 1 ≤ A ≤ 14.",
+      "passage": "\\lead{Theorem 8 (three possibilities at the minimum).}\nTake $q=5$ with optional occupancy and $B\\ge1$. At the least correctable $L$, the images of the code under the original Weyl errors satisfy the following classification.\n\\begin{center}\\small\n\\begin{tabular}{@{}ll@{}}\n\\toprule\nPosition radius $A$ & Possibilities at the minimum\\\\\n\\midrule\n$1$--$4$ and $10$--$12$ & Both orthogonal and nonorthogonal examples exist.\\\\\n$5$--$6$ and $13$--$14$ & Every solution has mutually orthogonal images.\\\\\n$7$--$9$ & Every solution has some nonorthogonal images.\\\\\n\\bottomrule\n\\end{tabular}\n\\end{center}\nFor $B=0$ all images are mutually orthogonal throughout $1\\le A\\le14$.",
+      "lean_declaration": "QS.overlap_classification",
+      "source": "lean/Upgrade/Classification.lean",
+      "line": 91,
+      "v3_registry_id": 6854,
+      "start_byte": 38247,
+      "end_byte": 38911
+    },
+    {
+      "claim_key": "compulsory-phase-overlap",
+      "statement": "On N = 30L cyclic sites, take q = 5, positive integer L, integer radii 7 ≤ A ≤ 9 and B ≥ 1. Let normalized U and V use subsets of the least-prime-factor classes 3 and 5, respectively. Assume the full Knill–Laflamme comparisons for all Weyl errors X^a Z^b with |a| ≤ A and |b| ≤ B. If L < 4B + 2, some integer d with 0 < |d| ≤ 2B satisfies C_UU(0,d) = C_VV(0,d) ≠ 0.",
+      "passage": "\\lead{Compulsory phase overlap.}\nTake $q=5$, $7\\le A\\le9$, $B\\ge1$ and $L\\ge1$. Let normalized words on $30L$ sites use subsets of $A_3,A_5$ respectively and satisfy the Knill--Laflamme comparisons for all $|h|\\le2A$, $|d|\\le2B$. If $L<4B+2$, then $C_{UU}(0,d)=C_{VV}(0,d)\\ne0$ for some $0<|d|\\le2B$.",
+      "lean_declaration": "QS.compulsory_phase_overlap",
+      "source": "lean/Upgrade/Endpoint.lean",
+      "line": 72,
+      "v3_registry_id": 6855,
+      "start_byte": 50838,
+      "end_byte": 51138
+    },
+    {
+      "claim_key": "orthogonal-lower-bound",
+      "statement": "On N = 30L cyclic sites, take q = 5, positive integer L, integer radii 7 ≤ A ≤ 9 and B ≥ 1. Let normalized U and V use subsets of the least-prime-factor classes 3 and 5, respectively. Assume the full Knill–Laflamme comparisons for all Weyl errors X^a Z^b with |a| ≤ A and |b| ≤ B. If C_VV(0,d) = 0 for every integer d with 0 < |d| ≤ 2B, then L ≥ 4B + 2.",
+      "passage": "\\lead{Orthogonal lower bound.}\nTake $q=5$, $7\\le A\\le9$, $B\\ge1$ and $L\\ge1$. Let normalized words on $30L$ sites use subsets of $A_3,A_5$ respectively and satisfy the Knill--Laflamme comparisons for all $|h|\\le2A$, $|d|\\le2B$. If $C_{VV}(0,d)=0$ for every $0<|d|\\le2B$, then $L\\ge4B+2$.",
+      "lean_declaration": "QS.orthogonal_lower_bound",
+      "source": "lean/Upgrade/Endpoint.lean",
+      "line": 80,
+      "v3_registry_id": 6856,
+      "start_byte": 51140,
+      "end_byte": 51427
+    },
+    {
+      "claim_key": "three-period-example",
+      "statement": "At q = 5, A = B = 1, L = 3 with vacancies, set U and V to 1/√3 on {21,51,81} and {5,35,65}, respectively, and zero elsewhere. These words satisfy all comparisons and give mutually orthogonal images of the original errors.",
+      "passage": "\\lead{For $1\\le A\\le6$.}Take $L=w$ and use $V$ at $30t+5$ and $U$ at $30t+21$, for $0\\le t<L$. The gaps are 16 and 14. With amplitudes $1/\\sqrt L$, all nonzero tested shifts give disjoint sites and the phase sums vanish by the geometric series. In particular at $A=B=1,L=3$ the supports $\\{21,51,81\\}$ and $\\{5,35,65\\}$ give orthogonal images. This illustrates why the larger lower bound in Section 11 needs a condition on $A$.",
+      "lean_declaration": "QS.three_period_example",
+      "source": "lean/Upgrade/Examples.lean",
+      "line": 120,
+      "v3_registry_id": 6857,
+      "start_byte": 32670,
+      "end_byte": 33097
+    },
+    {
+      "claim_key": "integer-minimum",
+      "statement": "All five entries are nonzero integers with zero cyclic lag-one correlation. The least squared length is 11.",
+      "passage": "\\lead{Proposition 1.}\nAmong all full integer rows of length five with zero cyclic lag-one correlation the least squared length is 11. Below 11 there can be at most one even entry, as two would cost at least $4+4+1+1+1$. The correlation would have five or three odd summands, so could not vanish. The row $(1,1,-1,-2,2)$ has squared length 11 and correlation $1-1+2-4+2=0$.\\done",
+      "lean_declaration": "QS.Paper.integer_minimum",
+      "source": "lean/Upgrade/Statements.lean",
+      "line": 28,
+      "v3_registry_id": null,
+      "start_byte": 14445,
+      "end_byte": 14822
+    },
+    {
+      "claim_key": "seven-obstruction",
+      "statement": "Under full occupancy at q = 7, A = B = 1 and L = 2, recovery implies that the +2 crossing ratio field contains √5.",
+      "passage": "\\lead{Proposition 2.}\nFor any successful two-period code at $q=7$, the field over $\\Q$ generated by ratios of the eight crossing products in the $+2$ direction contains $\\sqrt5$.",
+      "lean_declaration": "QS.Primes.seven_obstruction",
+      "source": "lean/Upgrade/UnitErrors.lean",
+      "line": 38,
+      "v3_registry_id": null,
+      "start_byte": 21352,
+      "end_byte": 21530
+    },
+    {
+      "claim_key": "levels-150-180",
+      "statement": "For the optional 3 and 5 masks, 7 ≤ A ≤ 9 and B = 1, the least dimensions are 150 for recovery and 180 for orthogonal original images.",
+      "passage": "In a period of 30 sites the first multiples left for 3 after removing the even sites are $3,9,15,21,27$. Removing those as well leaves $5,25$ for 5. Using all these sites forces collisions. For single steps, six periods suffice. The two words use uniform and alternating signs across periods, as in the phase code of Pirandola and coauthors \\cite[Eq.~(15)]{pir}. Section 2 gives the decoder.\n\nAllowing gaps introduces a second question. How many periods does it cost to require a perfectly distinguishable record of the original shift and phase? For phase radius one the answer changes twice.\n\\begin{center}\\small\n\\renewcommand{\\arraystretch}{1.08}\n\\begin{tabular*}{.96\\linewidth}{@{\\extracolsep{\\fill}}lrrr@{}}\n\\toprule\n& All sites occupied & \\multicolumn{2}{c}{Vacancies allowed}\\\\\n\\cmidrule(l){3-4}\nPosition radius & Exact recovery & Exact recovery & Orthogonal images\\\\\n\\midrule\n$1$--$4$  & 6 & 3 & 3\\\\\n$5$--$6$  & 9 & 3 & 3\\\\\n$7$--$9$  & 9 & \\textbf{5} & \\textbf{6}\\\\\n$10$--$14$ & 9 & 6 & 6\\\\\n\\bottomrule\n\\end{tabular*}\n\\end{center}\nEach entry counts periods of 30 levels. At radius seven this means 150 levels for exact recovery and 180 for a distinguishable record. The saving concerns these two prescribed sets. Without the restriction the finite code of Gottesman, Kitaev and Preskill \\cite[Eq.~(17)]{gkp} uses only 90 levels at $A=7,B=1$.",
+      "lean_declaration": "QS.levels_150_180",
+      "source": "lean/Upgrade/Minima.lean",
+      "line": 134,
+      "v3_registry_id": null,
+      "start_byte": 3816,
+      "end_byte": 5164
+    },
+    {
+      "claim_key": "quantitative-overlap",
+      "statement": "For optional masks, 7 ≤ A ≤ 9, B ≥ 1 and a correctable positive L < 2w, the maximum positive-frequency overlap satisfies (10).",
+      "passage": "The proof of Theorem 7 gives an explicit lower bound. For $7\\le A\\le9$, $B\\ge1$ and any feasible $L<2w$, put $\\rho=\\max_{1\\le d<w}|m_d|$. Then\n\\begin{equation}\n \\rho\\ \\ge\\\n \\min\\left\\{\\sin(\\pi/18),\\\n   \\frac{\\cos(\\pi/w)-\\cos(2\\pi/L)}{2(w-1)}\\right\\}>0 .\n \\label{eq:size}\n\\end{equation}",
+      "lean_declaration": "QS.Quantitative.quantitative_overlap",
+      "source": "lean/Upgrade/Quantitative.lean",
+      "line": 389,
+      "v3_registry_id": null,
+      "start_byte": 43378,
+      "end_byte": 43663
+    },
+    {
+      "claim_key": "reference-channel",
+      "statement": "For any positive cyclic register and correctable pair, a single decoder corrects every trace-preserving Kraus family in the Weyl span on joint inputs with arbitrary finite reference.",
+      "passage": "Our full-occupancy constructions have $C_{UU}=C_{VV}=0$ off the origin as well. Hence the error images $E_{a,b}U,E_{a,b}V$ form an orthonormal family. Project onto the two-dimensional span for each error and apply $E_{a,b}^\\dagger$ on that outcome. Equivalently, the isometry $E_{a,b}\\ket{j_L}\\mapsto\\ket{j_L}\\ket{a,b}$ separates the error from the logical state, where $\\ket{0_L}=U$ and $\\ket{1_L}=V$. Linearity gives recovery for any channel with Kraus operators in the span of the errors, also when a reference system is entangled with the qubit.",
+      "lean_declaration": "QS.General.channel_identity",
+      "source": "lean/Upgrade/CyclicChannel.lean",
+      "line": 62,
+      "v3_registry_id": null,
+      "start_byte": 8121,
+      "end_byte": 8670
+    },
+    {
+      "claim_key": "coherent-recovery",
+      "statement": "For complex periodic words on a positive cyclic register, coherent recovery is equivalent to the mixed zeros and diagonal equalities throughout the difference rectangle.",
+      "passage": "The Knill--Laflamme criterion \\cite[Theorem 3.2]{kl} says exactly that $C_{UV}=C_{VU}=0$ and $C_{UU}=C_{VV}$ throughout this rectangle. Reversing a comparison conjugates the overlap up to a phase. The lower bounds allow a common nonzero diagonal.",
+      "lean_declaration": "QS.General.recovery_iff",
+      "source": "lean/Upgrade/General.lean",
+      "line": 119,
+      "v3_registry_id": null,
+      "start_byte": 7873,
+      "end_byte": 8119
+    }
+  ]
+}

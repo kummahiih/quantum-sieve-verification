@@ -2,7 +2,9 @@
 
 Pauli Rikula • [Published v3](https://certxiv.org/abs/certxiv:2612.00131v3) • [Paper](paper/quantum-sieve.pdf) • [TeX](paper/quantum-sieve.tex) • [Public record audit](audit/REGISTRY.md)
 
-[Coverage and remaining scope](audit/COVERAGE.md) • [Claim targets](audit/claims.json) • [Signatures, locations and axioms](audit/DECLARATIONS.tsv)
+[Verification draft](revision/quantum-sieve.pdf) • [Draft TeX](revision/quantum-sieve.tex) • [Draft claim targets](revision/claims.json) • [Local replay record](audit/REPLAY.md)
+
+[Coverage and remaining scope](audit/COVERAGE.md) • [Targets for v3 passages](audit/claims.json) • [Signatures, locations and axioms](audit/DECLARATIONS.tsv)
 
 This branch extends [the published proofs](https://github.com/kummahiih/quantum-sieve-verification/tree/1baefa89b7eceb79ac48fecfc4ed6476cc73d911) with a Lean 4.34.0 and Mathlib verification of the numbered results. It has **no new certXiv grade or hosted replay**. The historical article, claim inventory and replay are recorded separately.
 
@@ -46,6 +48,15 @@ To regenerate the two local indexes after changing the proofs, first run `lake b
 ```sh
 lake env lean -DwarningAsError=true audit/Inventory.lean > /tmp/quantum-sieve-types.tsv
 python3 -I -S -B audit/index.py /tmp/quantum-sieve-types.tsv --write
+```
+
+## Manuscript draft
+
+The revision keeps the theorem statements and updates the proof coverage in §14. It also expands the 40/50 gap argument and the one-lag Parseval pairing. The draft identifies the [tested proof commit](https://github.com/kummahiih/quantum-sieve-verification/tree/723a530f8e72829809d457c7481656d7cbb1c451). To check its passage offsets and build the PDF from the repository root, use the commands below. The TeX file contains its figure and bibliography.
+
+```sh
+python3 -I -S -B revision/claims.py
+(cd revision && pdflatex -halt-on-error quantum-sieve.tex && pdflatex -halt-on-error quantum-sieve.tex)
 ```
 
 ## Published evidence

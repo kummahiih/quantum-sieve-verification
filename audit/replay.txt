@@ -1,0 +1,195 @@
+CLAIM_MAP.md OK
+DECLARATIONS.tsv OK
+LEAN_SCOPE.md OK
+LICENSE-CODE OK
+README.md OK
+SOURCES.md OK
+audit.lean OK
+certificate-150.txt OK
+certificate.py OK
+certxiv.json OK
+check-lean.sh OK
+check_optional.py OK
+claims.json OK
+expected-optional.txt OK
+expected-output.txt OK
+lake-manifest.json OK
+lakefile.toml OK
+lean/LatticeFiltration/QuantumSieve.lean OK
+lean/LatticeFiltration/SieveBands.lean OK
+lean/LatticeFiltration/SievePeriods.lean OK
+lean/LatticeFiltration/SieveRadius.lean OK
+lean/LatticeFiltration/SubsetGaps.lean OK
+lean/LatticeFiltration/SupportAlternation.lean OK
+lean/LatticeFiltration/SupportFourier.lean OK
+lean/LatticeFiltration/SupportGram.lean OK
+lean/LatticeFiltration/SupportInterpolation.lean OK
+lean/LatticeFiltration/SupportObstruction.lean OK
+lean/LatticeFiltration/SupportPrice.lean OK
+lean/LatticeFiltration/SupportQuadrature.lean OK
+lean/LatticeFiltration/SupportRigidity.lean OK
+lean/LatticeFiltration/SupportScope.lean OK
+lean/LatticeFiltration.lean OK
+lean-toolchain OK
+run_unit_checks.py OK
+test_verify.py OK
+verify.py OK
+test_bad_sites (test_verify.ExactChecks.test_bad_sites) ... ok
+test_basis_against_trace (test_verify.ExactChecks.test_basis_against_trace) ... ok
+test_crossings_and_ranks (test_verify.ExactChecks.test_crossings_and_ranks) ... ok
+test_first_uniform_obstruction (test_verify.ExactChecks.test_first_uniform_obstruction) ... ok
+test_flat_counterexample (test_verify.ExactChecks.test_flat_counterexample) ... ok
+test_radial_hypothesis (test_verify.ExactChecks.test_radial_hypothesis) ... ok
+test_short_frequency_and_flipped_sign (test_verify.ExactChecks.test_short_frequency_and_flipped_sign) ... ok
+test_site_basis_gram (test_verify.ExactChecks.test_site_basis_gram) ... ok
+test_wide_shifts (test_verify.ExactChecks.test_wide_shifts) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.491s
+
+OK
+✔ [3190/3194] Built Upgrade.Costs (4.4s)
+✔ [3192/3194] Built Upgrade.Counts (11s)
+✔ [3193/3194] Built Upgrade (3.3s)
+Build completed successfully (3194 jobs).
+LatticeFiltration.QuantumSieve	23
+LatticeFiltration.SievePeriods	27
+LatticeFiltration.SieveRadius	67
+LatticeFiltration.SieveBands	26
+LatticeFiltration.SubsetGaps	59
+LatticeFiltration.SupportAlternation	91
+LatticeFiltration.SupportFourier	203
+LatticeFiltration.SupportInterpolation	87
+LatticeFiltration.SupportQuadrature	110
+LatticeFiltration.SupportObstruction	51
+LatticeFiltration.SupportPrice	131
+LatticeFiltration.SupportRigidity	99
+LatticeFiltration.SupportGram	10
+LatticeFiltration.SupportScope	15
+LatticeFiltration	0
+Upgrade.Circle	31
+Upgrade.Alternation	84
+Upgrade.Packing	28
+Upgrade.Interpolation	5
+Upgrade.Weyl	52
+Upgrade.Amplitudes	23
+Upgrade.Bands	31
+Upgrade.Gram	27
+Upgrade.Selection	25
+Upgrade.General	14
+Upgrade.Polygon	15
+Upgrade.Blocks	10
+Upgrade.Lattice	39
+Upgrade.Certificate	21
+Upgrade.Decoder	10
+Upgrade.Channel	16
+Upgrade.Endpoint	26
+Upgrade.Examples	22
+Upgrade.Full	69
+Upgrade.Minima	47
+Upgrade.Rigidity	65
+Upgrade.Forced	120
+Upgrade.Irregular	25
+Upgrade.Classification	47
+Upgrade.Equality	74
+Upgrade.Frequencies	68
+Upgrade.Converse	44
+Upgrade.Primes	0
+Upgrade.Seven	37
+Upgrade.Golden	72
+Upgrade.Rational	25
+Upgrade.Primorial	29
+Upgrade.CosetCard	5
+Upgrade.Costs	14
+Upgrade.Counts	56
+Upgrade.Crossings	8
+Upgrade.CyclicChannel	16
+Upgrade.Flat	26
+Upgrade.Metric	58
+Upgrade.Necessity	10
+Upgrade.Nonrational	3
+Upgrade.Opening	26
+Upgrade.Physical	6
+Upgrade.PrimeUpper	62
+Upgrade.Quantitative	76
+Upgrade.Ramanujan	8
+Upgrade.RationalLower	40
+Upgrade.Three	39
+Upgrade.SignedCosts	20
+Upgrade.SiteCount	15
+Upgrade.UnitErrors	10
+Upgrade.Statements	7
+Upgrade.Unrestricted	26
+Upgrade	0
+Passed 69 modules, 2731 theorem constants
+814 named theorem entries, 11 v3 author mappings, 6 additional passages. All targets public.
+replaying Upgrade.Endpoint
+replaying Upgrade.Weyl
+replaying Upgrade.CyclicChannel
+replaying Upgrade.Circle
+replaying Upgrade.Rational
+replaying Upgrade.Selection
+replaying Upgrade.Nonrational
+replaying Upgrade.Classification
+replaying Upgrade.Lattice
+replaying Upgrade.Certificate
+replaying Upgrade.SignedCosts
+replaying Upgrade.Unrestricted
+replaying Upgrade.Ramanujan
+replaying Upgrade.PrimeUpper
+replaying Upgrade.Golden
+replaying Upgrade.Quantitative
+replaying Upgrade.Irregular
+replaying Upgrade.Decoder
+replaying Upgrade.Three
+replaying Upgrade.Full
+replaying Upgrade.Seven
+replaying Upgrade.Alternation
+replaying Upgrade.SiteCount
+replaying Upgrade.RationalLower
+replaying Upgrade.Polygon
+replaying Upgrade.Primorial
+replaying Upgrade.Packing
+replaying Upgrade.Crossings
+replaying Upgrade.General
+replaying Upgrade.Statements
+replaying Upgrade.Necessity
+replaying Upgrade.Physical
+replaying Upgrade.Bands
+replaying Upgrade.Primes
+replaying Upgrade.Costs
+replaying Upgrade.Amplitudes
+replaying Upgrade.Metric
+replaying Upgrade.Frequencies
+replaying Upgrade.Blocks
+replaying Upgrade.Flat
+replaying Upgrade.Channel
+replaying Upgrade.Interpolation
+replaying Upgrade.Equality
+replaying Upgrade.Minima
+replaying Upgrade.Gram
+replaying Upgrade.Forced
+replaying Upgrade.Opening
+replaying Upgrade.Rigidity
+replaying Upgrade.UnitErrors
+replaying Upgrade.CosetCard
+replaying Upgrade.Examples
+replaying Upgrade.Counts
+replaying Upgrade.Converse
+replaying Upgrade
+replaying LatticeFiltration.SieveBands
+replaying LatticeFiltration.SupportObstruction
+replaying LatticeFiltration.SupportScope
+replaying LatticeFiltration.SupportQuadrature
+replaying LatticeFiltration.SievePeriods
+replaying LatticeFiltration.SupportGram
+replaying LatticeFiltration.SupportAlternation
+replaying LatticeFiltration.SupportPrice
+replaying LatticeFiltration.SieveRadius
+replaying LatticeFiltration.QuantumSieve
+replaying LatticeFiltration.SupportRigidity
+replaying LatticeFiltration.SubsetGaps
+replaying LatticeFiltration.SupportFourier
+replaying LatticeFiltration.SupportInterpolation
+replaying LatticeFiltration
+The published evidence, tests, imports, axiom checks and local module replays passed.
