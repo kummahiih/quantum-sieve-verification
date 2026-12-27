@@ -1,7 +1,15 @@
 name = "quantum_sieve_verification"
 version = "3.0.0"
 srcDir = "lean"
-defaultTargets = ["LatticeFiltration"]
+defaultTargets = ["Upgrade"]
 
 [[lean_lib]]
 name = "LatticeFiltration"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.0"
+
+[[lean_lib]]
+name = "Upgrade"
